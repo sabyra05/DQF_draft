@@ -12,7 +12,7 @@
 Проблема в том, что сырые данные дублируют друг друга (min_price, max_price, avg_price), уползают в небеса или нуль (avg_price) и разбросаны слишком сильно (total_qty, amount). Нужно "Преобразовать признаки" (Feature Engineering) следующим способом:
 
 - $log\_amount$ - нужно логарифмировать, т.е. взять натуральный логарифм $$ln(amount)$$
-	 но т.к.  $log_n(0) = -\infty$, то лучше взять $$log1p(amount) = ln(amount + 1) \quad where \quad log1p(0) = ln(1 + 0) = 0$$
+	 но т.к.  $log_n(0) = -\infty$, то лучше взять $$log1p(amount) = ln(amount + 1) \quad where \quad log1p(0) = ln(1 + 0) = 0 $$
 - $log\_total\_qty$ - нужно логарифмировать $$log\_total\_qty = ln(total\_qty)$$
 	  но лучше добавить к $total\_qty$ какое-то маленькое значение $\varepsilon$ , т.к. зачастую оно значительно меньше $1$. А если  использовать $log1p$, то все значения "склеются" у нуля. $$log\_total\_qty = ln(total\_qty + \varepsilon) \quad where \quad \varepsilon=10^{-8}$$
 	  Как и для $log\_amount$ это нужно чтобы, убрать разброс на порядки. Тогда распределения станут компактнее и ближе к симметричному "колоколу".
